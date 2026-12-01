@@ -10,6 +10,7 @@ import lora400 from "@fontsource/lora/files/lora-latin-400-normal.woff2";
 import lora600 from "@fontsource/lora/files/lora-latin-600-normal.woff2";
 import { ViewTransitions } from "astro:transitions";
 import { SITE } from "@consts";
+import { OpenPanelComponent } from "@openpanel/astro";
 
 interface Props {
   title: string;
@@ -65,6 +66,14 @@ const { title, description, image = "/nano.png" } = Astro.props;
 
 <!-- Umami Analytics -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="d96803a9-8602-4732-9f71-39bac0dd778b"></script>
+
+<!-- OpenPanel Analytics -->
+<OpenPanelComponent
+  clientId="ba6ea8a9-5423-46a1-a74e-6ed8b633c845"
+  trackScreenViews={true}
+  trackOutgoingLinks={true}
+  trackAttributes={true}
+/>
 
 <script>
   import type { TransitionBeforeSwapEvent } from "astro:transitions/client";
